@@ -59,7 +59,8 @@
                 <button class="control-btn action-btn" id="hint-btn">Hint</button>
                 <button class="control-btn action-btn" id="check-btn">Check</button>
                 <button class="control-btn action-btn" id="solve-btn">Solve</button>
-                <button class="control-btn action-btn print-btn" id="print-btn">🖨️ Print</button>
+                <button class="control-btn action-btn print-btn" id="print-btn">🖨️ Print Puzzle</button>
+                <button class="control-btn action-btn print-multi-btn" id="print-multi-btn">🖨️ Print 6 Puzzles</button>
             </div>
         </div>
 
@@ -74,7 +75,7 @@
         </div>
     </div>
 
-    <!-- Print Layout -->
+    <!-- Print Layout - Single Puzzle -->
     <div id="print-container" class="print-only">
         <div class="print-header">
             <h1>Sudoku Puzzle</h1>
@@ -84,6 +85,20 @@
         <div id="print-board" class="print-board"></div>
         <div class="print-footer">
             <p>Instructions: Fill in the grid so that every row, column, and 3×3 box contains the digits 1 through 9.</p>
+        </div>
+    </div>
+
+    <!-- Print Layout - Multiple Puzzles (6 on one page) -->
+    <div id="print-multi-container" class="print-only">
+        <div class="print-multi-header">
+            <h1>Sudoku Puzzles</h1>
+            <p>Difficulty: <span id="print-multi-difficulty"></span> | Date: <span id="print-multi-date"></span></p>
+        </div>
+        <div id="print-multi-grid" class="print-multi-grid">
+            <!-- 6 puzzles will be generated here -->
+        </div>
+        <div class="print-multi-footer">
+            <p>Instructions: Fill in each grid so that every row, column, and 3×3 box contains the digits 1 through 9.</p>
         </div>
     </div>
 

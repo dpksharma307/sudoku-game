@@ -371,6 +371,10 @@ class SudokuGame {
 
     // Prepare print version
     preparePrint() {
+        // Hide multi-puzzle container
+        document.getElementById('print-multi-container').style.display = 'none';
+        document.getElementById('print-container').style.display = 'block';
+        
         const printBoard = document.getElementById('print-board');
         printBoard.innerHTML = '';
         
@@ -391,6 +395,64 @@ class SudokuGame {
         document.getElementById('print-date').textContent = new Date().toLocaleDateString();
         
         window.print();
+    }
+
+    // Prepare print version with 6 puzzles
+    prepareMultiPrint() {
+        // Hide single puzzle container
+        document.getElementById('print-container').style.display = 'none';
+        document.getElementById('print-multi-container').style.display = 'block';
+        
+        const printMultiGrid = document.getElementById('print-multi-grid');
+        printMultiGrid.innerHTML = '';
+        
+        // Generate 6 different puzzles
+        for (let puzzleNum = 1; puzzleNum <= 6; puzzleNum++) {
+            // Generate a new puzzle
+            const solution = this.generateCompleteBoard();
+            const puzzle = this.createPuzzle(solution, this.difficulty);
+            
+            // Create puzzle container
+            const puzzleItem = document.createElement('div');
+            puzzleItem.classList.add('print-puzzle-item');
+            
+            // Add puzzle label
+            const label = document.createElement('div');
+            label.classList.add('print-puzzle-label');
+            label.textContent = `Puzzle ${puzzleNum}`;
+            puzzleItem.appendChild(label);
+            
+            // Create mini board
+            const miniBoard = document.createElement('div');
+            miniBoard.classList.add('print-mini-board');
+            
+            for (let i = 0; i < 81; i++) {
+                const row = Math.floor(i / 9);
+                const col = i % 9;
+                const cell = document.createElement('div');
+                cell.classList.add('cell');
+                
+                const value = puzzle[row][col];
+                cell.textContent = value === 0 ? '' : value;
+                
+                miniBoard.appendChild(cell);
+            }
+            
+            puzzleItem.appendChild(miniBoard);
+            printMultiGrid.appendChild(puzzleItem);
+        }
+        
+        document.getElementById('print-multi-difficulty').textContent = 
+            this.difficulty.charAt(0).toUpperCase() + this.difficulty.slice(1);
+        document.getElementById('print-multi-date').textContent = new Date().toLocaleDateString();
+        
+        window.print();
+        
+        // Reset display after print
+        setTimeout(() => {
+            document.getElementById('print-container').style.display = 'block';
+            document.getElementById('print-multi-container').style.display = 'none';
+        }, 100);
     }
 
     // Attach event listeners
@@ -449,6 +511,10 @@ class SudokuGame {
 
         document.getElementById('print-btn').addEventListener('click', () => {
             this.preparePrint();
+        });
+
+        document.getElementById('print-multi-btn').addEventListener('click', () => {
+            this.prepareMultiPrint();
         });
 
         document.getElementById('play-again-btn').addEventListener('click', () => {
