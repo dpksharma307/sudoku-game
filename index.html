@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudoku - Play Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Sudoku</h1>
+            <p class="tagline">Challenge your mind with classic Sudoku puzzles</p>
+        </header>
+
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">Difficulty:</span>
+                <span id="current-difficulty" class="value">Medium</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Time:</span>
+                <span id="timer" class="value">00:00</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Mistakes:</span>
+                <span id="mistakes" class="value">0/3</span>
+            </div>
+        </div>
+
+        <div class="game-container">
+            <div id="sudoku-board" class="sudoku-board"></div>
+        </div>
+
+        <div class="number-pad">
+            <button class="num-btn" data-num="1">1</button>
+            <button class="num-btn" data-num="2">2</button>
+            <button class="num-btn" data-num="3">3</button>
+            <button class="num-btn" data-num="4">4</button>
+            <button class="num-btn" data-num="5">5</button>
+            <button class="num-btn" data-num="6">6</button>
+            <button class="num-btn" data-num="7">7</button>
+            <button class="num-btn" data-num="8">8</button>
+            <button class="num-btn" data-num="9">9</button>
+            <button class="num-btn erase-btn" data-num="0">
+                <span>Erase</span>
+            </button>
+        </div>
+
+        <div class="controls">
+            <div class="difficulty-buttons">
+                <button class="control-btn difficulty-btn" data-difficulty="easy">Easy</button>
+                <button class="control-btn difficulty-btn active" data-difficulty="medium">Medium</button>
+                <button class="control-btn difficulty-btn" data-difficulty="hard">Hard</button>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="control-btn action-btn" id="new-game-btn">New Game</button>
+                <button class="control-btn action-btn" id="hint-btn">Hint</button>
+                <button class="control-btn action-btn" id="check-btn">Check</button>
+                <button class="control-btn action-btn" id="solve-btn">Solve</button>
+                <button class="control-btn action-btn print-btn" id="print-btn">🖨️ Print</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>How to Play</h3>
+            <ul>
+                <li>Click on a cell and select a number from the number pad</li>
+                <li>Fill all cells so each row, column, and 3×3 box contains digits 1-9</li>
+                <li>Use hints sparingly to reveal correct numbers</li>
+                <li>Click "Print" to print the puzzle and solve it on paper</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Print Layout -->
+    <div id="print-container" class="print-only">
+        <div class="print-header">
+            <h1>Sudoku Puzzle</h1>
+            <p>Difficulty: <span id="print-difficulty"></span></p>
+            <p>Date: <span id="print-date"></span></p>
+        </div>
+        <div id="print-board" class="print-board"></div>
+        <div class="print-footer">
+            <p>Instructions: Fill in the grid so that every row, column, and 3×3 box contains the digits 1 through 9.</p>
+        </div>
+    </div>
+
+    <div id="victory-modal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Congratulations!</h2>
+            <p>You've successfully completed the puzzle!</p>
+            <p>Time: <span id="final-time"></span></p>
+            <button class="control-btn action-btn" id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
