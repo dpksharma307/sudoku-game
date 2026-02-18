@@ -409,9 +409,10 @@ header h1 {
     .print-multi-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: repeat(3, 1fr);
-        gap: 20px;
-        padding: 0 20px;
+        grid-template-rows: repeat(2, 1fr);
+        gap: 25px;
+        padding: 10px 30px;
+        max-height: 90vh;
     }
 
     .print-puzzle-item {
@@ -429,9 +430,9 @@ header h1 {
         display: grid;
         grid-template-columns: repeat(9, 1fr);
         gap: 0;
-        border: 2px solid #000;
+        border: 2.5px solid #000;
         width: 100%;
-        max-width: 320px;
+        max-width: 360px;
         margin: 0 auto;
         aspect-ratio: 1;
     }
@@ -441,7 +442,7 @@ header h1 {
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 14px;
+        font-size: 16px;
         font-weight: bold;
     }
 

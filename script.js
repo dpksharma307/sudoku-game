@@ -397,7 +397,7 @@ class SudokuGame {
         window.print();
     }
 
-    // Prepare print version with 6 puzzles
+    // Prepare print version with 4 puzzles
     prepareMultiPrint() {
         // Hide single puzzle container
         document.getElementById('print-container').style.display = 'none';
@@ -406,8 +406,8 @@ class SudokuGame {
         const printMultiGrid = document.getElementById('print-multi-grid');
         printMultiGrid.innerHTML = '';
         
-        // Generate 6 different puzzles
-        for (let puzzleNum = 1; puzzleNum <= 6; puzzleNum++) {
+        // Generate 4 different puzzles
+        for (let puzzleNum = 1; puzzleNum <= 4; puzzleNum++) {
             // Generate a new puzzle
             const solution = this.generateCompleteBoard();
             const puzzle = this.createPuzzle(solution, this.difficulty);
